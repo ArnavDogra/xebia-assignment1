@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student Management System
 
-## Getting Started
+A modern, full-stack Student Management System built with Next.js 15, Prisma, and Tailwind CSS. Features complete CRUD functionality, responsive design, and robust validation.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- 🔐 **Admin Authentication:** Simple session-based login.
+- 👥 **Student CRUD:** Create, Read, Update, and Delete student records.
+- 🔍 **Search & Filter:** Find students by name or filter by enrolled course.
+- 📊 **Dashboard Analytics:** High-level overview of total students, courses, and recent registrations.
+- ✨ **Modern UI:** Built using Shadcn UI, Radix UI, and Tailwind CSS for a premium look.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:** Next.js 15 (App Router), React, Tailwind CSS, Shadcn UI
+- **Backend:** Next.js API Routes (Serverless Functions)
+- **Database:** PostgreSQL (Neon / Supabase compatible)
+- **ORM:** Prisma Client
+- **Validation:** Zod, React Hook Form
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Development Setup
 
-## Learn More
+1. **Clone the repository and install dependencies:**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Configure Environment Variables:**
+   Create a `.env` file (or use the provided one) and set your PostgreSQL connection URL:
+   ```env
+   DATABASE_URL="postgresql://user:password@host:5432/dbname?schema=public"
+   ADMIN_USERNAME="admin"
+   ADMIN_PASSWORD="password"
+   SESSION_SECRET="super-secret-key"
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Set up the Database Schema:**
+   Push the Prisma schema to your PostgreSQL database:
+   ```bash
+   npx prisma db push
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Seed the Database (Optional):**
+   Add initial mock data to test the system:
+   ```bash
+   npx prisma db seed
+   ```
 
-## Deploy on Vercel
+5. **Run the Development Server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser. Log in using the `ADMIN_USERNAME` and `ADMIN_PASSWORD` (default: `admin` / `password`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment Instructions (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This application is optimized for deployment on Vercel.
+
+1. Push your code to a GitHub repository.
+2. Log in to [Vercel](https://vercel.com/) and create a new project.
+3. Import your GitHub repository.
+4. In the **Environment Variables** section, add all variables from your `.env` file:
+   - `DATABASE_URL` (Make sure to use the connection pooling URL if using Neon/Supabase)
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD`
+   - `SESSION_SECRET`
+5. Click **Deploy**. Vercel will automatically detect the Next.js framework, run `prisma generate`, and build your application.
+
+## Project Structure
+
+- `/app`: Next.js 15 App Router pages and API routes.
+- `/components/ui`: Shadcn UI reusable components.
+- `/lib`: Utility functions, Prisma client instance, and Zod schemas.
+- `/prisma`: Prisma schema and database seed scripts.
